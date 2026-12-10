@@ -15,7 +15,7 @@
 export const CONTACT_PHONE = '02-3473-6651'
 
 export const KAKAO_ENABLED = true
-const KAKAO_CHAT_URL = ''
+const KAKAO_CHAT_URL = 'https://pf.kakao.com/_xmxhxaxmX/chat' // 효봉기업 공식 카카오톡 채널 1:1 채팅
 
 function validKakaoUrl(raw: string | undefined): string | null {
   const url = raw?.trim()
