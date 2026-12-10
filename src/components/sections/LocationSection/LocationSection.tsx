@@ -10,6 +10,10 @@ interface AccessPoint {
 }
 
 interface LocationProps {
+  /** 섹션 제목(H2) */
+  title?: string
+  /** 지도 iframe 제목 (스크린리더·접근성용) */
+  mapTitle?: string
   description?: string
   googleMapsQuery?: string
   naverMapUrl: string
@@ -55,6 +59,8 @@ const HYOBONG8_ACCESS: AccessPoint[] = [
 ]
 
 const DEFAULT_PROPS: LocationProps = {
+  title: '최적의 입지',
+  mapTitle: '건물 위치',
   description: '3호선 남부터미널역 도보 5분, 서울 서초구 서초동 업무지역에 위치합니다.',
   googleMapsQuery: '서울+서초구+남부순환로333길+13',
   naverMapUrl: 'https://naver.me/xmxY78A9',
@@ -65,6 +71,8 @@ const DEFAULT_PROPS: LocationProps = {
 
 export default function LocationSection(props: Partial<LocationProps> = {}) {
   const {
+    title,
+    mapTitle,
     description,
     googleMapsQuery,
     naverMapUrl,
@@ -78,7 +86,7 @@ export default function LocationSection(props: Partial<LocationProps> = {}) {
       <div className={styles.container}>
         <AnimateIn className={styles.header} activeClassName={styles.inView}>
           <span className={styles.label}>입지/위치</span>
-          <h2 className={styles.title}>최적의 입지</h2>
+          <h2 className={styles.title}>{title}</h2>
           {description && <p className={styles.desc}>{description}</p>}
         </AnimateIn>
 
@@ -91,7 +99,7 @@ export default function LocationSection(props: Partial<LocationProps> = {}) {
                 height="100%"
                 style={{ border: 0 }}
                 loading="lazy"
-                title="건물 위치"
+                title={mapTitle}
               />
             ) : (
               <div className={styles.mapPlaceholder}>

@@ -1,39 +1,120 @@
 @use '../../styles/variables' as *;
 
-.phoneBtn {
+// 카카오 공식 브랜드 색상 (카카오 디자인 가이드: 배경 #FEE500, 심볼·텍스트 85% 검정)
+$kakao-yellow: #FEE500;
+$kakao-yellow-hover: #F5DC00;
+$kakao-text: rgba(0, 0, 0, 0.85);
+
+$mobile-bar-height: 68px;
+
+// ───────── PC: 오른쪽 하단 고정 (세로 배치) ─────────
+.wrap {
   position: fixed;
   bottom: 28px;
   right: 24px;
-  z-index: 9999;
+  z-index: 1050; // 헤더 모바일 메뉴(1098~1099)보다 아래
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+.btn {
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 10px;
   padding: 16px 28px;
-  background: $primary;
-  color: $white;
   border-radius: $radius-full;
   font-size: $font-lg;
   font-weight: 900;
   text-decoration: none;
   white-space: nowrap;
+  letter-spacing: -0.01em;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+  &:hover { transform: translateY(-3px); }
+
+  &:focus-visible {
+    outline: 3px solid $primary-light;
+    outline-offset: 3px;
+  }
+}
+
+.phoneBtn {
+  background: $primary;
+  color: $white;
   box-shadow: 0 6px 28px rgba(27, 94, 59, 0.65);
   animation: pulse 2.4s ease-in-out infinite;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
-  letter-spacing: -0.01em;
 
   &:hover {
     background: $primary-mid;
-    transform: translateY(-3px);
     animation: none;
     box-shadow: 0 12px 36px rgba(27, 94, 59, 0.6);
   }
+}
 
-  @media (max-width: 576px) {
-    padding: 16px;
-    border-radius: 50%;
+.kakaoBtn {
+  background: $kakao-yellow;
+  color: $kakao-text;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.18);
 
-    span { display: none; }
+  &:hover {
+    background: $kakao-yellow-hover;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2);
   }
+}
+
+.mobileLabel { display: none; }
+
+.spacer { display: none; }
+
+// ───────── 모바일: 화면 하단 바 (전화·카카오톡 나란히) ─────────
+@media (max-width: 768px) {
+  .wrap {
+    left: 0;
+    right: 0;
+    bottom: 0;
+    flex-direction: row;
+    align-items: stretch;
+    gap: 8px;
+    padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
+    background: $white;
+    border-top: 1px solid $gray-200;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.08);
+  }
+
+  .btn {
+    flex: 1;
+    min-height: 52px;
+    padding: 0 12px;
+    gap: 8px;
+    border-radius: $radius-md;
+    font-size: $font-base;
+    font-weight: 800;
+    box-shadow: none;
+    animation: none;
+
+    &:hover { transform: none; box-shadow: none; }
+  }
+
+  // 전화 버튼: 카카오 버튼과 나란히 있을 땐 '전화 문의', 단독일 땐 '전화 문의 02-…'
+  .mobileLabel { display: inline; }
+  .withKakao .phoneBtn .label { display: none; }
+
+  // 카카오 버튼을 왼쪽, 전화 버튼을 오른쪽(엄지 위치)에 배치
+  .kakaoBtn { order: 0; }
+  .phoneBtn { order: 1; }
+
+  .spacer {
+    display: block;
+    height: calc(#{$mobile-bar-height} + env(safe-area-inset-bottom));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phoneBtn { animation: none; }
+  .btn { transition: none; }
 }
 
 @keyframes pulse {

@@ -541,3 +541,15 @@
     &:hover { color: $primary-mid; }
   }
 }
+
+// H1 앞 검색 키워드 문구 (효봉8빌딩 페이지와 동일 스타일)
+.heroTitleKicker {
+  display: block;
+  font-size: $font-lg;
+  font-weight: 600;
+  color: rgba(255,255,255,0.8);
+  letter-spacing: 0;
+  margin-bottom: 6px;
+
+  @include responsive(sm) { font-size: $font-base; }
+}

@@ -62,7 +62,8 @@ export default function PropertyImageCarousel({ images, alt }: Props) {
             alt={`${alt} ${i + 1}`}
             fill
             quality={90}
-            loading="eager"
+            // 카드가 화면 가까이 오면 같은 카드의 사진이 함께 로드됨 (첫 화면 로딩 속도 개선)
+            loading="lazy"
             className={styles.image}
             sizes="(max-width: 768px) 100vw, 50vw"
           />

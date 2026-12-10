@@ -2,39 +2,78 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import Header from '@/components/Header/Header'
 import Footer from '@/components/Footer/Footer'
-import FloatingButtons from '@/components/FloatingButtons/FloatingButtons'
 import PropertyImageCarousel from '@/components/sections/PropertySection/PropertyImageCarousel'
 import LocationSection from '@/components/sections/LocationSection/LocationSection'
 import AnimateIn from '@/components/AnimateIn'
 import TodayDate from '@/components/TodayDate'
 import PhoneLink from '@/components/PhoneLink/PhoneLink'
 import { getSiteVacancies } from '@/lib/vacancies'
+import type { Property } from '@/lib/vacancy-types'
+import { SITE_URL, PHONE_INTL, absUrl, breadcrumbJsonLd, jsonLdString } from '@/lib/seo'
 import styles from './page.module.scss'
 
 // 관리자 페이지에서 저장하면 즉시 갱신되고, 그 외에는 1시간마다 다시 확인합니다.
 export const revalidate = 3600
 
+const BUILDING_IMAGE = '/images/bisan/KakaoTalk_20260421_150637700.jpg'
+const ADDRESS = '경기도 안양시 동안구 비산동 422-12'
+
+// 공실 목록에서 공실 수·평수 범위를 계산해 description·구조화 데이터에 자동 반영합니다.
+function vacancySummary(all: Property[], current: Property[]) {
+  if (all.length === 0) return '사무실 임대 문의'
+  const areas = all.map((p) => p.area.contract)
+  const min = Math.min(...areas)
+  const max = Math.max(...areas)
+  return `사무실 공실 ${current.length}개, 임대 ${min === max ? min : `${min}~${max}`}평`
+}
+
 export async function generateMetadata(): Promise<Metadata> {
-  const { current } = (await getSiteVacancies()).bisan
+  const { all, current } = (await getSiteVacancies()).bisan
+  const VACANCY_SUMMARY = vacancySummary(all, current)
   return {
-    title: '비산효봉 공실 안내 | 안양 비산동 사무실 임대',
-    description: `안양 비산동 비산효봉. 현재 공실 ${current.length}개 빠른 계약 가능. 사무실 임대 문의: 02-3473-6651`,
-    keywords: ['안양 비산동 사무실 임대', '비산동 사무실 임대', '안양 사무실 임대', '비산효봉', '효봉기업'],
+    title: '안양 사무실 임대 | 비산동 비산효봉 공실 안내',
+    description: `${ADDRESS} 비산효봉. ${VACANCY_SUMMARY}, 조건 협의·빠른 계약 가능. 문의: 02-3473-6651`,
+    keywords: ['안양 사무실 임대', '비산동 사무실 임대', '안양 비산동 사무실', '동안구 사무실 임대', '비산동 상가 임대', '비산효봉'],
     alternates: { canonical: '/bisan' },
     openGraph: {
       type: 'website',
       url: '/bisan',
       siteName: '효봉기업',
       locale: 'ko_KR',
-      title: '비산효봉 공실 안내 | 안양 비산동 사무실 임대',
-      description: '안양 비산동 비산효봉. 빠른 계약 가능. 문의: 02-3473-6651',
+      title: '안양 사무실 임대 | 비산동 비산효봉',
+      description: `안양 비산동 비산효봉. ${VACANCY_SUMMARY}, 빠른 계약 가능. 문의: 02-3473-6651`,
+      images: [{ url: BUILDING_IMAGE, alt: '안양 비산효봉 건물 사진' }],
     },
     twitter: {
-      card: 'summary',
-      title: '비산효봉 공실 안내 | 안양 비산동 사무실 임대',
-      description: '안양 비산동 비산효봉. 빠른 계약 가능. 문의: 02-3473-6651',
+      card: 'summary_large_image',
+      title: '안양 사무실 임대 | 비산동 비산효봉',
+      description: `안양 비산동 비산효봉. ${VACANCY_SUMMARY}, 빠른 계약 가능. 문의: 02-3473-6651`,
+      images: [BUILDING_IMAGE],
     },
   }
+}
+
+function jsonLd(VACANCY_SUMMARY: string) {
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Place',
+      '@id': `${SITE_URL}/bisan#building`,
+      name: '비산효봉',
+      description: `${ADDRESS}. ${VACANCY_SUMMARY}`,
+      url: `${SITE_URL}/bisan`,
+      image: absUrl(BUILDING_IMAGE),
+      telephone: PHONE_INTL,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '비산동 422-12',
+        addressLocality: '안양시 동안구',
+        addressRegion: '경기도',
+        addressCountry: 'KR',
+      },
+    },
+    breadcrumbJsonLd('비산효봉 (안양 사무실 임대)', '/bisan'),
+  ]
 }
 
 const PHONE = '02-3473-6651'
@@ -48,8 +87,10 @@ const PhoneIcon = ({ size = 22 }: { size?: number }) => (
 export default async function BisanPage() {
   const { all: vacancies, current, upcoming } = (await getSiteVacancies())['bisan']
   const vacancyText = `현재 공실 ${current.length}개${upcoming.length > 0 ? ` · 공실 예정 ${upcoming.length}개` : ''}`
+  const JSON_LD = jsonLd(vacancySummary(vacancies, current))
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(JSON_LD) }} />
       <Header />
       <main>
         {/* ── Hero ── */}
@@ -68,8 +109,11 @@ export default async function BisanPage() {
               {vacancyText} · 빠른 계약 가능
             </div>
 
-            <h1 className={styles.heroTitle}>비산효봉</h1>
-            <p className={styles.heroLocation}>경기도 안양시 동안구 비산동 422-12</p>
+            <h1 className={styles.heroTitle}>
+              <span className={styles.heroTitleKicker}>안양 비산동 사무실 임대</span>{' '}
+              비산효봉
+            </h1>
+            <p className={styles.heroLocation}>{ADDRESS}</p>
 
             <div className={styles.heroPhoneRow}>
               <PhoneLink className={styles.heroPhoneBtn} location="bisan_hero" phone={PHONE}>
@@ -97,7 +141,7 @@ export default async function BisanPage() {
             <AnimateIn key={VACANCY.id} className="revealScale" activeClassName="inView" threshold={0.05}>
             <div className={styles.vacancyCard}>
               {VACANCY.images.length > 0 && (
-                <PropertyImageCarousel images={VACANCY.images} alt={`비산효봉 ${VACANCY.floor} 사무실`} />
+                <PropertyImageCarousel images={VACANCY.images} alt={`안양 비산효봉 ${VACANCY.floor} 사무실 사진`} />
               )}
 
               <div className={styles.cardHeader}>
@@ -175,7 +219,9 @@ export default async function BisanPage() {
           naverMapUrl="https://naver.me/GxrpBs47"
           googleMapsQuery="경기도+안양시+동안구+비산동+422-12"
           address={'경기도 안양시 동안구 비산동 422-12\n비산효봉'}
-          description="경기도 안양시 비산동에 위치합니다."
+          title="안양 비산동 입지"
+          mapTitle="비산효봉 위치 지도"
+          description="경기도 안양시 동안구 비산동에 위치한 사무실 임대 건물입니다."
           accessPoints={[]}
           showCta={false}
         />
@@ -197,7 +243,6 @@ export default async function BisanPage() {
         </section>
       </main>
       <Footer />
-      <FloatingButtons />
     </>
   )
 }

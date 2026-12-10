@@ -14,7 +14,7 @@ export default function PropertySection({ properties }: { properties: Property[]
       <div className={styles.container}>
         <AnimateIn className={styles.header} activeClassName={styles.inView}>
           <span className={styles.label}>매물정보</span>
-          <h2 className={styles.title}>현재 공실 현황</h2>
+          <h2 className={styles.title}>효봉8빌딩 사무실 공실 현황</h2>
           <p className={styles.desc}>
             서초동 사무실 임대를 찾고 계신다면 3호선 남부터미널역 4-1번 출구에서 도보 약 5분 거리인
             효봉8빌딩의 공실을 확인해 보세요. 입주자 전용 주차와 엘리베이터를 갖추고 있으며,
@@ -49,7 +49,7 @@ export default function PropertySection({ properties }: { properties: Property[]
               style={{ transitionDelay: `${idx * 0.12}s` }}
             >
               <div className={styles.imageWrap}>
-                <PropertyImageCarousel images={p.images} alt={`효봉8빌딩 ${p.floor} 사무실`} />
+                <PropertyImageCarousel images={p.images} alt={`서초동 효봉8빌딩 ${p.floor} 사무실 사진`} />
                 {p.urgency && (
                   <span className={`${styles.urgencyBadge}${p.upcoming ? ` ${styles.urgencyBadgeUpcoming}` : ''}`}>
                     {p.urgency}

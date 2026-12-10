@@ -2,12 +2,12 @@ import Link from 'next/link'
 import Image from 'next/image'
 import Header from '@/components/Header/Header'
 import Footer from '@/components/Footer/Footer'
-import FloatingButtons from '@/components/FloatingButtons/FloatingButtons'
 import AutoSlide from '@/components/AutoSlide/AutoSlide'
 import AnimateIn from '@/components/AnimateIn'
 import TodayDate from '@/components/TodayDate'
 import PhoneLink from '@/components/PhoneLink/PhoneLink'
 import { getSiteVacancies } from '@/lib/vacancies'
+import { absUrl, jsonLdString } from '@/lib/seo'
 import styles from './page.module.scss'
 
 const PHONE = '02-3473-6651'
@@ -91,8 +91,22 @@ export default async function MainPage() {
   const TOTAL_VACANCIES = BUILDINGS.reduce((sum, b) => sum + b.vacancyCount, 0)
   const TOTAL_UPCOMING = BUILDINGS.reduce((sum, b) => sum + b.upcomingCount, 0)
 
+  // 홈 구조화 데이터: 임대 건물 3곳 목록
+  const JSON_LD = {
+    '@context': 'https://schema.org',
+    '@type': 'ItemList',
+    name: '효봉기업 임대 건물',
+    itemListElement: BUILDINGS.map((b, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: `${b.name} (${b.location})`,
+      url: absUrl(b.href),
+    })),
+  }
+
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(JSON_LD) }} />
       <Header />
       <main>
         {/* ── Hero ── */}
@@ -100,10 +114,10 @@ export default async function MainPage() {
           <div className={styles.heroBg} aria-hidden="true">
             <Image
               src="/images/building/KakaoTalk_20260417_164505696_01_hero.jpg"
-              alt="효봉기업 건물 외관"
+              alt="서초동 효봉8빌딩 건물 외관"
               fill
               priority
-              quality={95}
+              quality={85}
               className={styles.heroBgImg}
               sizes="100vw"
             />
@@ -111,7 +125,7 @@ export default async function MainPage() {
           <div className={styles.heroOverlay} aria-hidden="true" />
 
           <div className={styles.heroContent}>
-            <div className={styles.heroBadge}>서초동 남부터미널역 · 양재역 사무실 임대</div>
+            <div className={styles.heroBadge}>서초동 남부터미널역 · 양재역 · 안양 비산동 사무실 임대</div>
             <h1 className={styles.heroTitle}>지금 바로 입주 가능한 사무실·상가</h1>
             <p className={styles.heroSub}>
               공실 {TOTAL_VACANCIES}개 보유
@@ -148,7 +162,7 @@ export default async function MainPage() {
                           b.id === 'bisan' ? BISAN_IMAGES :
                           HYOBONG8_IMAGES
                         }
-                        alt={`${b.name} 건물`}
+                        alt={`${b.name} 건물 사진 (${b.location})`}
                         interval={3500}
                       />
                       <div className={styles.cardImageBadge}>
@@ -167,7 +181,7 @@ export default async function MainPage() {
                       </div>
                     )}
                     <p className={styles.cardLocation}>{b.location}</p>
-                    <p className={styles.cardName}>{b.name}</p>
+                    <h3 className={styles.cardName}>{b.name}</h3>
 
                     <div className={styles.cardVacancy}>
                       <span className={styles.vacancyCount}>
@@ -219,7 +233,6 @@ export default async function MainPage() {
         </section>
       </main>
       <Footer />
-      <FloatingButtons />
     </>
   )
 }

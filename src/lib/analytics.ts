@@ -30,3 +30,13 @@ export function trackPhoneClick({ pagePath, clickLocation, buildingName, unitNam
     ...(unitName && { unit_name: unitName }),
   })
 }
+
+// 카카오톡 상담 클릭 (phone_click 과 같은 파라미터 구성)
+export function trackKakaoClick({ pagePath, clickLocation, buildingName }: Omit<PhoneClickParams, 'unitName'>) {
+  if (!GA_MEASUREMENT_ID) return
+  sendGAEvent('event', 'kakao_click', {
+    page_path: pagePath,
+    click_location: clickLocation,
+    ...(buildingName && { building_name: buildingName }),
+  })
+}

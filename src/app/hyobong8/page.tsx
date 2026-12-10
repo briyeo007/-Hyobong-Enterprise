@@ -2,10 +2,10 @@ import Link from 'next/link'
 import type { Metadata } from 'next'
 import Header from '@/components/Header/Header'
 import Footer from '@/components/Footer/Footer'
-import FloatingButtons from '@/components/FloatingButtons/FloatingButtons'
 import PropertySection from '@/components/sections/PropertySection/PropertySection'
 import { getSiteVacancies } from '@/lib/vacancies'
 import type { Property } from '@/lib/vacancy-types'
+import { SITE_URL, PHONE_INTL, absUrl, breadcrumbJsonLd, jsonLdString } from '@/lib/seo'
 import LocationSection from '@/components/sections/LocationSection/LocationSection'
 import AnimateIn from '@/components/AnimateIn'
 import PhoneLink from '@/components/PhoneLink/PhoneLink'
@@ -40,33 +40,40 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: 'ko_KR',
       title: '남부터미널역 사무실 임대 | 서초동 효봉8빌딩',
       description: '서초동 남부터미널역 도보 5분 사무실·상가 임대. 즉시 입주 가능. 문의: 02-3473-6651',
-      images: ['/images/building/KakaoTalk_20260417_164505696.jpg'],
+      images: [{ url: OG_IMAGE, alt: '서초동 효봉8빌딩 외관' }],
     },
     twitter: {
-      card: 'summary',
+      card: 'summary_large_image',
       title: '남부터미널역 사무실 임대 | 서초동 효봉8빌딩',
       description: '서초동 남부터미널역 도보 5분 사무실 임대. 즉시 입주 가능. 문의: 02-3473-6651',
+      images: [OG_IMAGE],
     },
   }
 }
 
+const OG_IMAGE = '/images/building/KakaoTalk_20260417_164505696.jpg'
+
 function jsonLd(VACANCY_SUMMARY: string) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Place',
-    name: '효봉8빌딩',
-    description: `서울 서초구 서초동, 3호선 남부터미널역 4-1번 출구 도보 약 5분(374m). ${VACANCY_SUMMARY}`,
-    url: 'https://www.hyobongkiup.com/hyobong8',
-    image: 'https://www.hyobongkiup.com/images/building/KakaoTalk_20260417_164505696.jpg',
-    telephone: '+82-2-3473-6651',
-    address: {
-      '@type': 'PostalAddress',
-      streetAddress: '남부순환로333길 13',
-      addressLocality: '서초구',
-      addressRegion: '서울특별시',
-      addressCountry: 'KR',
+  return [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'Place',
+      '@id': `${SITE_URL}/hyobong8#building`,
+      name: '효봉8빌딩',
+      description: `서울 서초구 서초동, 3호선 남부터미널역 4-1번 출구 도보 약 5분(374m). ${VACANCY_SUMMARY}`,
+      url: `${SITE_URL}/hyobong8`,
+      image: absUrl(OG_IMAGE),
+      telephone: PHONE_INTL,
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '남부순환로333길 13',
+        addressLocality: '서초구',
+        addressRegion: '서울특별시',
+        addressCountry: 'KR',
+      },
     },
-  }
+    breadcrumbJsonLd('효봉8빌딩 (남부터미널역 사무실 임대)', '/hyobong8'),
+  ]
 }
 
 const PHONE = '02-3473-6651'
@@ -95,7 +102,7 @@ export default async function Hyobong8Page() {
   const JSON_LD = jsonLd(vacancySummary(all, current, upcoming))
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(JSON_LD) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(JSON_LD) }} />
       <Header />
       <main>
         {/* ── Building Header ── */}
@@ -116,7 +123,7 @@ export default async function Hyobong8Page() {
             </div>
 
             <h1 className={styles.headerTitle}>
-              <span className={styles.headerTitleKicker}>남부터미널역 사무실 임대</span>
+              <span className={styles.headerTitleKicker}>남부터미널역 사무실 임대</span>{' '}
               효봉8빌딩
             </h1>
             <p className={styles.headerLocation}>서울 서초구 서초동 남부순환로333길 13 · 남부터미널역 도보 5분</p>
@@ -149,7 +156,7 @@ export default async function Hyobong8Page() {
         <PropertySection properties={all} />
 
         {/* ── Location ── */}
-        <LocationSection showCta={false} />
+        <LocationSection title="남부터미널역 도보 5분 입지" mapTitle="효봉8빌딩 위치 지도" showCta={false} />
 
         {/* ── Bottom CTA ── */}
         <div style={{ padding: '0 24px 80px' }}>
@@ -171,7 +178,6 @@ export default async function Hyobong8Page() {
         </div>
       </main>
       <Footer />
-      <FloatingButtons />
     </>
   )
 }

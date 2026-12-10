@@ -69,6 +69,7 @@ function revalidateSite() {
   revalidateTag(VACANCY_TAG)
   revalidatePath('/')
   for (const b of BUILDINGS) revalidatePath(b.path)
+  revalidatePath('/sitemap.xml')
 }
 
 export async function saveVacancyAction(input: VacancyInput): Promise<ActionResult> {
