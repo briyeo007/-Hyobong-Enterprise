@@ -1,0 +1,107 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.hero {
+  padding-top: $header-h;
+  background: $primary-dark;
+  color: $on-dark;
+
+  @include responsive(md) { padding-top: $header-h-sm; }
+}
+
+.inner {
+  @include site-wrap;
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 64px;
+  align-items: center;
+  padding-top: 48px;
+  padding-bottom: 56px;
+
+  @include responsive(lg) { gap: 40px; }
+  @include responsive(md) {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-top: 24px;
+    padding-bottom: 36px;
+  }
+}
+
+.text { min-width: 0; }
+
+.back {
+  @include focus-ring($on-dark);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-bottom: 28px;
+  font-size: $font-sm;
+  color: $on-dark-soft;
+  transition: color $ease;
+
+  &:hover { color: $on-dark; }
+  @include responsive(md) { margin-bottom: 12px; }
+}
+
+.title { @include heading-1; }
+
+.kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  letter-spacing: 0;
+  color: $on-dark-soft;
+}
+
+.address {
+  margin-top: 14px;
+  line-height: 1.7;
+  color: $on-dark-soft;
+}
+
+.vacancy {
+  margin: 28px 0;
+  padding: 18px 0;
+  border-top: 1px solid $line-dark;
+  border-bottom: 1px solid $line-dark;
+  font-size: $font-xl;
+  font-weight: 600;
+}
+
+.btn {
+  @include btn-ivory;
+  @include responsive(sm) { width: 100%; }
+}
+
+.note {
+  margin-top: 14px;
+  font-size: $font-sm;
+  color: $on-dark-soft;
+}
+
+.photo {
+  min-width: 0;
+  border-radius: $corner;
+  overflow: hidden;
+}
+
+.features {
+  @include site-wrap;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+
+  li {
+    padding: 20px 16px 20px 0;
+    border-top: 1px solid $line-dark;
+    font-size: $font-sm;
+    color: $on-dark;
+  }
+
+  @include responsive(md) {
+    grid-template-columns: 1fr 1fr;
+    padding-bottom: 12px;
+    li { padding: 14px 12px 14px 0; }
+  }
+}

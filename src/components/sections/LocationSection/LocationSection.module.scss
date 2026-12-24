@@ -2,297 +2,145 @@
 @use '../../../styles/mixins' as *;
 
 .section {
-  @include section-padding;
-  background: $white;
-  border-top: 1px solid $gray-200;
+  @include site-section;
+  background: $paper;
+  color: $ink;
+  border-top: 1px solid $line;
 }
 
-.container {
-  @include container;
-}
+.container { @include site-wrap; }
 
 .header {
-  text-align: center;
-  margin-bottom: 64px;
+  margin-bottom: 36px;
+
+  @include responsive(md) { margin-bottom: 28px; }
 }
 
-.label {
-  @include section-label;
-}
-
-.title {
-  @include section-title;
-
-  &::after {
-    content: '';
-    display: block;
-    width: 52px;
-    height: 4px;
-    background: $primary;
-    border-radius: 2px;
-    margin: 14px auto 0;
-  }
-}
+.label { @include label-text; }
+.title { @include heading-2; }
 
 .desc {
-  @include section-desc;
+  @include body-text;
+  margin-top: 12px;
 }
 
 .layout {
   display: grid;
-  grid-template-columns: 1fr 420px;
-  gap: 40px;
-  align-items: start;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 48px;
+  align-items: stretch;
 
-  @include responsive(lg) {
-    grid-template-columns: 1fr;
-  }
+  @include responsive(lg) { gap: 32px; }
+  @include responsive(md) { grid-template-columns: 1fr; gap: 24px; }
 }
 
-// ===== Reveal =====
-.header {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
-  &.inView { opacity: 1; transform: translateY(0); }
-}
-
-.mapWrap {
-  opacity: 0;
-  transform: translateX(-36px);
-  &.inView { opacity: 1; transform: translateX(0); }
-}
-
-.infoWrap {
-  opacity: 0;
-  transform: translateX(36px);
-  &.inView { opacity: 1; transform: translateX(0); }
-}
-
-.accessCard {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s ease, transform 0.5s ease, box-shadow 0.3s ease;
-
-  .infoWrap.inView & {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
-// ===== Map Block =====
+// ===== 지도 =====
 .mapWrap {
   position: relative;
-  border-radius: $radius-xl;
+  min-height: 460px;
   overflow: hidden;
-  height: 500px;
-  box-shadow: $shadow-lg;
-  background: $gray-100;
-  transition: opacity 0.75s cubic-bezier(0.4,0,0.2,1) 0.1s,
-              transform 0.75s cubic-bezier(0.4,0,0.2,1) 0.1s;
+  background: $ivory-deep;
+  border: 1px solid $line;
+  border-radius: $corner;
 
   iframe {
+    position: absolute;
+    inset: 0;
     width: 100%;
     height: 100%;
-    border: none;
-    display: block;
   }
 
-  @include responsive(lg) {
-    height: 360px;
-  }
+  @include responsive(md) { min-height: 340px; }
+}
+
+.naverBtn,
+.mapLink {
+  @include btn-green;
+  min-height: 44px;
+  padding: 0 18px;
+  font-size: $font-sm;
 }
 
 .naverBtn {
   position: absolute;
-  bottom: 16px;
-  left: 50%;
-  transform: translateX(-50%);
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  white-space: nowrap;
-  padding: 10px 20px;
-  background: $white;
-  color: $primary;
-  border-radius: $radius-full;
-  font-size: $font-sm;
-  font-weight: 700;
-  box-shadow: $shadow-lg;
-  text-decoration: none;
-  transition: $transition;
+  left: 12px;
+  bottom: 28px; // 구글 지도 저작권 표시를 가리지 않도록
   z-index: 10;
-
-  &:hover {
-    background: $primary;
-    color: $white;
-    transform: translateX(-50%) translateY(-2px);
-  }
 }
 
 .mapPlaceholder {
-  width: 100%;
-  height: 100%;
+  position: absolute;
+  inset: 0;
   @include flex-center;
   flex-direction: column;
   gap: 12px;
-  color: $gray-400;
-  background: $gray-100;
-  border: 2px dashed $gray-300;
-  border-radius: $radius-xl;
-  text-align: center;
   padding: 24px;
+  text-align: center;
+  color: $ink-soft;
 }
 
-.mapPlaceholderTitle {
-  font-size: $font-xl;
-  font-weight: 700;
-  color: $text-primary;
-}
+.mapPlaceholderTitle { font-size: $font-xl; font-weight: 700; color: $ink; }
+.mapPlaceholderDesc { font-size: $font-sm; }
 
-.mapPlaceholderDesc {
-  font-size: $font-sm;
-  color: $text-muted;
-  line-height: 1.6;
-}
-
-.mapLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px;
-  padding: 8px 18px;
-  background: $primary;
-  color: $white;
-  border-radius: $radius-full;
-  font-size: $font-sm;
-  font-weight: 600;
-  transition: $transition;
-
-  &:hover {
-    background: $primary-dark;
-  }
-}
-
-// ===== Info =====
+// ===== 주소·교통 =====
 .infoWrap {
   display: flex;
   flex-direction: column;
-  gap: 16px;
-  transition: opacity 0.75s cubic-bezier(0.4,0,0.2,1) 0.2s,
-              transform 0.75s cubic-bezier(0.4,0,0.2,1) 0.2s;
+  min-width: 0;
 }
 
 .addressCard {
   display: flex;
-  gap: 16px;
-  padding: 24px;
-  background: $white;
-  border-radius: $radius-xl;
-  border: 1.5px solid $gray-200;
-  border-left: 4px solid $primary;
-  box-shadow: $shadow-md;
+  gap: 14px;
+  padding-bottom: 22px;
 }
 
-.addressIcon {
-  width: 44px;
-  height: 44px;
-  background: $primary-pale;
-  border-radius: $radius-md;
-  @include flex-center;
+.addressIcon,
+.accessIcon {
   flex-shrink: 0;
+  width: 20px;
   color: $primary;
 }
 
-.addressLabel {
-  font-size: $font-xs;
-  font-weight: 700;
-  color: $primary;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
+.addressIcon { padding-top: 3px; }
+
+.addressLabel { font-size: $font-sm; color: $ink-soft; }
 
 .addressValue {
-  font-size: $font-base;
-  font-weight: 800;
-  color: $text-primary;
-  line-height: 1.5;
-  margin-bottom: 4px;
+  font-size: $font-lg;
+  font-weight: 600;
+  line-height: 1.55;
 }
 
-.addressNote {
-  font-size: $font-xs;
-  color: $text-muted;
-  font-style: italic;
-}
-
-.accessList {
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
+.accessList { margin-bottom: 24px; }
 
 .accessCard {
-  padding: 20px;
-  background: $white;
-  border-radius: $radius-lg;
-  border: 1.5px solid $gray-200;
-  box-shadow: $shadow-md;
+  padding: 18px 0;
+  border-top: 1px solid $line;
 }
 
 .accessHeader {
   display: flex;
   align-items: center;
-  gap: 10px;
-  margin-bottom: 12px;
+  gap: 14px;
 }
 
-.accessIcon {
-  width: 36px;
-  height: 36px;
-  background: $primary-pale;
-  border-radius: $radius-sm;
-  @include flex-center;
-  color: $primary;
-  flex-shrink: 0;
-}
-
-.accessCategory {
-  font-size: $font-base;
-  font-weight: 800;
-  color: $text-primary;
-}
+.accessCategory { font-weight: 600; }
 
 .accessItems {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-  padding-left: 6px;
+  margin-top: 4px;
+  padding-left: 34px;
 }
 
 .accessItem {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: $font-sm;
-  color: $text-secondary;
-  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: $ink-soft;
 }
 
-.accessDot {
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: $primary-light;
-  border-radius: 50%;
-  flex-shrink: 0;
-}
+.accessDot { display: none; }
 
 .cta {
-  @include btn-primary;
-  width: 100%;
-  justify-content: center;
-  padding: 16px;
+  @include btn-green;
+  margin-top: auto;
 }

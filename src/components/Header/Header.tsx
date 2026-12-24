@@ -5,6 +5,7 @@ import Image from 'next/image'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import PhoneLink from '@/components/PhoneLink/PhoneLink'
+import PhoneIcon from '@/components/PhoneIcon'
 import styles from './Header.module.scss'
 
 const PHONE = '02-3473-6651'
@@ -16,15 +17,8 @@ const NAV_ITEMS = [
 ]
 
 export default function Header() {
-  const [scrolled, setScrolled] = useState(false)
   const [mobileOpen, setMobileOpen] = useState(false)
   const pathname = usePathname()
-
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 40)
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
-  }, [])
 
   useEffect(() => {
     document.body.style.overflow = mobileOpen ? 'hidden' : ''
@@ -33,14 +27,14 @@ export default function Header() {
 
   return (
     <>
-      <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
+      <header className={styles.header}>
         <div className={styles.inner}>
           <Link className={styles.logo} href="/">
-            <Image src="/logo.png" alt="효봉기업 로고" width={997} height={252} className={styles.logoImg} />
+            <Image src="/logo.png" alt="효봉기업 로고" width={997} height={252} className={styles.logoImg} priority />
           </Link>
 
           {/* 데스크탑 nav */}
-          <nav className={styles.desktopNav}>
+          <nav className={styles.desktopNav} aria-label="주 메뉴">
             {NAV_ITEMS.map((item) => (
               <Link
                 key={item.href}
@@ -51,9 +45,7 @@ export default function Header() {
               </Link>
             ))}
             <PhoneLink className={styles.navCta} location="header_nav" phone={PHONE}>
-              <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
-              </svg>
+              <PhoneIcon size={16} />
               전화 문의
             </PhoneLink>
           </nav>
@@ -63,6 +55,7 @@ export default function Header() {
             className={`${styles.hamburger} ${mobileOpen ? styles.open : ''}`}
             onClick={() => setMobileOpen(!mobileOpen)}
             aria-label={mobileOpen ? '메뉴 닫기' : '메뉴 열기'}
+            aria-expanded={mobileOpen}
           >
             <span />
             <span />
@@ -113,9 +106,7 @@ export default function Header() {
         </nav>
 
         <PhoneLink className={styles.drawerCta} location="header_drawer" phone={PHONE}>
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-            <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
-          </svg>
+          <PhoneIcon size={16} />
           {PHONE} 전화 문의
         </PhoneLink>
       </div>

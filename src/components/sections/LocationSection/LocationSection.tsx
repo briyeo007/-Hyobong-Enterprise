@@ -1,6 +1,6 @@
-import AnimateIn from '@/components/AnimateIn'
 import SectionCTA from '@/components/SectionCTA/SectionCTA'
 import PhoneLink from '@/components/PhoneLink/PhoneLink'
+import PhoneIcon from '@/components/PhoneIcon'
 import styles from './LocationSection.module.scss'
 
 interface AccessPoint {
@@ -84,14 +84,14 @@ export default function LocationSection(props: Partial<LocationProps> = {}) {
   return (
     <section id="location" className={styles.section}>
       <div className={styles.container}>
-        <AnimateIn className={styles.header} activeClassName={styles.inView}>
+        <div className={styles.header}>
           <span className={styles.label}>입지/위치</span>
           <h2 className={styles.title}>{title}</h2>
           {description && <p className={styles.desc}>{description}</p>}
-        </AnimateIn>
+        </div>
 
         <div className={styles.layout}>
-          <AnimateIn className={styles.mapWrap} activeClassName={styles.inView} threshold={0.1}>
+          <div className={styles.mapWrap}>
             {googleMapsQuery ? (
               <iframe
                 src={`https://maps.google.com/maps?q=${googleMapsQuery}&t=&z=17&ie=UTF8&iwloc=&output=embed`}
@@ -132,9 +132,9 @@ export default function LocationSection(props: Partial<LocationProps> = {}) {
               </svg>
               네이버 지도에서 정확한 위치 보기
             </a>
-          </AnimateIn>
+          </div>
 
-          <AnimateIn className={styles.infoWrap} activeClassName={styles.inView} threshold={0.1}>
+          <div className={styles.infoWrap}>
             <div className={styles.addressCard}>
               <div className={styles.addressIcon}>
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -154,8 +154,8 @@ export default function LocationSection(props: Partial<LocationProps> = {}) {
 
             {accessPoints && accessPoints.length > 0 && (
               <div className={styles.accessList}>
-                {accessPoints.map((ap, i) => (
-                  <div key={ap.category} className={styles.accessCard} style={{ transitionDelay: `${i * 0.1 + 0.15}s` }}>
+                {accessPoints.map((ap) => (
+                  <div key={ap.category} className={styles.accessCard}>
                     <div className={styles.accessHeader}>
                       <div className={styles.accessIcon}>{ap.icon}</div>
                       <span className={styles.accessCategory}>{ap.category}</span>
@@ -174,14 +174,12 @@ export default function LocationSection(props: Partial<LocationProps> = {}) {
             )}
 
             <PhoneLink className={styles.cta} location="location_section">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
-              </svg>
+              <PhoneIcon />
               위치 확인 후 전화 문의
             </PhoneLink>
 
             {showCta && <SectionCTA />}
-          </AnimateIn>
+          </div>
         </div>
       </div>
     </section>

@@ -7,9 +7,11 @@ import styles from './PropertyImageCarousel.module.scss'
 interface Props {
   images: string[]
   alt: string
+  /** 첫 화면에 보이는 사진(건물 상단)일 때 첫 장을 우선 로드 */
+  priority?: boolean
 }
 
-export default function PropertyImageCarousel({ images, alt }: Props) {
+export default function PropertyImageCarousel({ images, alt, priority = false }: Props) {
   const currentRef = useRef(0)
   const wrapsRef = useRef<(HTMLDivElement | null)[]>([])
   const dotsRef = useRef<(HTMLButtonElement | null)[]>([])
@@ -63,7 +65,8 @@ export default function PropertyImageCarousel({ images, alt }: Props) {
             fill
             quality={90}
             // 카드가 화면 가까이 오면 같은 카드의 사진이 함께 로드됨 (첫 화면 로딩 속도 개선)
-            loading="lazy"
+            priority={priority && i === 0}
+            loading={priority && i === 0 ? undefined : 'lazy'}
             className={styles.image}
             sizes="(max-width: 768px) 100vw, 50vw"
           />

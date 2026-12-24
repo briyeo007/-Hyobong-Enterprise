@@ -66,3 +66,22 @@ $sm:  576px;
 $md:  768px;
 $lg:  1024px;
 $xl:  1280px;
+
+// ===== 홈페이지 디자인 토큰 (관리자 페이지는 위 기존 변수만 사용) =====
+$ivory:       #F8F5EE;
+$ivory-deep:  #EFEADF;
+$paper:       #FFFDF9;
+$line:        #DDD7C9;
+$ink:         #1A241E;
+$ink-soft:    #535E57;
+$on-dark:     #F8F5EE;
+$on-dark-soft: rgba(248, 245, 238, 0.76);
+$line-dark:   rgba(248, 245, 238, 0.18);
+$amber:       #96550A;
+
+$corner:      4px;
+$header-h:    76px;
+$header-h-sm: 64px;
+$site-max:    1240px;
+$gutter:      40px;
+$ease:        0.2s ease;

@@ -2,121 +2,66 @@
 @use '../../styles/mixins' as *;
 
 .footer {
+  padding: 60px 0 32px;
   background: $primary-dark;
-  padding: 60px 0 40px;
-  border-top: 3px solid $primary;
+  color: $on-dark;
+
+  @include responsive(sm) { padding: 44px 0 28px; }
 }
 
 .inner {
-  @include container;
-  display: flex;
-  flex-direction: column;
-  gap: 28px;
-}
+  @include site-wrap;
+  display: grid;
+  grid-template-columns: 1.4fr 0.7fr 1.3fr;
+  gap: 40px;
 
-// ===== 상단 행 =====
-.top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 32px;
-
-  @include responsive(md) {
-    flex-direction: column;
-    align-items: center;
-    gap: 20px;
-  }
-}
-
-// ===== 로고 =====
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 14px;
+  @include responsive(md) { grid-template-columns: 1fr 1.6fr; gap: 32px; }
+  @include responsive(sm) { grid-template-columns: 1fr; }
 }
 
 .logoImg {
-  height: 48px;
   width: auto;
+  height: 52px;
   object-fit: contain;
   filter: brightness(0) invert(1);
+
+  @include responsive(md) { grid-column: 1 / -1; }
 }
 
-.logoSub {
+.heading {
+  margin-bottom: 8px;
   font-size: $font-sm;
-  color: rgba(255, 255, 255, 0.45);
-  margin-top: 2px;
+  color: $on-dark-soft;
 }
 
-// ===== 연락처 한 줄 =====
-.contacts {
-  display: flex;
-  align-items: center;
-  gap: 16px;
-  flex-wrap: wrap;
-  justify-content: center;
+.link {
+  @include focus-ring($on-dark);
+  display: inline-block;
+  padding: 5px 0;
+
+  &:hover { text-decoration: underline; text-underline-offset: 4px; }
 }
 
 .phone {
-  font-size: $font-base;
+  @include focus-ring($on-dark);
+  display: inline-block;
+  font-size: $font-2xl;
   font-weight: 700;
-  color: #74C69D;
-  text-decoration: none;
-  transition: $transition;
-
-  &:hover {
-    color: $white;
-  }
-}
-
-.sep {
-  display: block;
-  width: 1px;
-  height: 14px;
-  background: rgba(255, 255, 255, 0.2);
-
-  @include responsive(sm) {
-    display: none;
-  }
+  letter-spacing: -0.01em;
 }
 
 .address {
+  margin-top: 8px;
   font-size: $font-sm;
-  color: rgba(255, 255, 255, 0.5);
+  font-style: normal;
+  line-height: 1.7;
+  color: $on-dark-soft;
 }
 
-// ===== 사업자 정보 =====
-.bizInfo {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  flex-wrap: wrap;
-  font-size: $font-xs;
-  color: rgba(255, 255, 255, 0.45);
-
-  @include responsive(md) {
-    justify-content: center;
-  }
-}
-
-.bizSep {
-  display: block;
-  width: 1px;
-  height: 12px;
-  background: rgba(255, 255, 255, 0.2);
-
-  @include responsive(sm) {
-    display: none;
-  }
-}
-
-// ===== 저작권 =====
 .copyright {
+  grid-column: 1 / -1;
+  padding-top: 24px;
+  border-top: 1px solid $line-dark;
   font-size: $font-sm;
-  color: rgba(255, 255, 255, 0.3);
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.1);
-  width: 100%;
-
-  @include responsive(md) { text-align: center; }
+  color: $on-dark-soft;
 }

@@ -136,3 +136,97 @@
     transform: translateY(-4px);
   }
 }
+
+// ===== 홈페이지 공통 디자인 =====
+@mixin site-wrap {
+  width: 100%;
+  max-width: $site-max + $gutter * 2;
+  margin: 0 auto;
+  padding: 0 $gutter;
+
+  @include responsive(lg) { padding: 0 32px; }
+  @include responsive(sm) { padding: 0 20px; }
+}
+
+@mixin site-section {
+  padding: 104px 0;
+
+  @include responsive(lg) { padding: 80px 0; }
+  @include responsive(sm) { padding: 60px 0; }
+}
+
+@mixin focus-ring($color: $primary) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: 3px;
+  }
+}
+
+@mixin label-text {
+  display: block;
+  font-size: $font-sm;
+  font-weight: 600;
+  color: $primary;
+  margin-bottom: 12px;
+}
+
+@mixin heading-1 {
+  font-size: clamp(2.125rem, 4.1vw, 3.375rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+@mixin heading-2 {
+  font-size: clamp(1.625rem, 2.7vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.32;
+  letter-spacing: -0.025em;
+  color: $ink;
+  text-wrap: balance;
+}
+
+@mixin body-text {
+  font-size: 1.0625rem;
+  line-height: 1.75;
+  color: $ink-soft;
+
+  @include responsive(sm) { font-size: $font-base; }
+}
+
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 54px;
+  padding: 0 28px;
+  border-radius: $corner;
+  font-size: $font-base;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color $ease, color $ease, border-color $ease;
+
+  svg { flex-shrink: 0; }
+}
+
+// 밝은 배경용
+@mixin btn-green {
+  @include btn-base;
+  @include focus-ring;
+  background: $primary;
+  color: $white;
+
+  &:hover { background: $primary-dark; }
+}
+
+// 짙은 녹색 배경용
+@mixin btn-ivory {
+  @include btn-base;
+  @include focus-ring($on-dark);
+  background: $on-dark;
+  color: $primary-dark;
+
+  &:hover { background: $white; }
+}

@@ -1,0 +1,49 @@
+@use '../../styles/variables' as *;
+@use '../../styles/mixins' as *;
+
+.section {
+  background: $primary;
+  color: $on-dark;
+  padding: 72px 0;
+
+  @include responsive(sm) { padding: 52px 0; }
+}
+
+.inner {
+  @include site-wrap;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+
+  @include responsive(md) {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 28px;
+  }
+}
+
+.title {
+  @include heading-2;
+  color: $on-dark;
+}
+
+.desc {
+  margin-top: 10px;
+  color: $on-dark-soft;
+}
+
+.related {
+  margin-top: 16px;
+  font-size: $font-sm;
+  color: $on-dark-soft;
+
+  a {
+    @include focus-ring($on-dark);
+    color: $on-dark;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+}
+
+.btn { @include btn-ivory; }

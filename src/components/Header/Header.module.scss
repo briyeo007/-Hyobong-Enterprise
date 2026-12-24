@@ -3,258 +3,164 @@
 
 .header {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0 0 auto;
   z-index: 1000;
-  padding: 14px 0;
-  transition: $transition-slow;
-  background: rgba($primary-dark, 0.88);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  height: $header-h;
+  background: $ivory;
+  border-bottom: 1px solid $line;
 
-  &.scrolled {
-    background: $white;
-    padding: 12px 0;
-    box-shadow: 0 2px 20px rgba(0, 0, 0, 0.12), 0 1px 4px rgba(0, 0, 0, 0.06);
-    border-bottom: 1px solid $gray-200;
-    backdrop-filter: none;
-    -webkit-backdrop-filter: none;
-  }
+  @include responsive(md) { height: $header-h-sm; }
 }
 
 .inner {
-  @include container;
+  @include site-wrap;
   @include flex-between;
+  height: 100%;
 }
 
-// ===== Logo =====
 .logo {
+  @include focus-ring;
   display: flex;
   align-items: center;
-  gap: 10px;
-  text-decoration: none;
-  z-index: 1001;
 }
 
 .logoImg {
-  height: 44px;
   width: auto;
+  height: 46px;
   object-fit: contain;
-  filter: brightness(0) invert(1);
+  filter: brightness(0);
 
-  .scrolled & {
-    filter: brightness(0);
-  }
+  @include responsive(md) { height: 40px; }
 }
 
-// ===== Desktop Nav =====
+// ===== PC·태블릿 메뉴 =====
 .desktopNav {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 36px;
+  height: 100%;
 
-  @include responsive(lg) {
-    display: none;
-  }
+  @include responsive(lg) { gap: 26px; }
+  @include responsive(md) { display: none; }
 }
 
 .navLink {
-  padding: 8px 14px;
-  font-size: $font-sm;
-  font-weight: 600;
-  color: rgba(255, 255, 255, 0.85);
-  border-radius: $radius-md;
-  transition: $transition;
-  text-decoration: none;
+  @include focus-ring;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  font-weight: 500;
+  color: $ink;
+  border-top: 2px solid transparent;
+  border-bottom: 2px solid transparent;
+  transition: color $ease, border-color $ease;
 
-  .scrolled & {
-    color: $gray-700;
-  }
+  &:hover { color: $primary; }
 
-  &:hover,
   &.active {
-    color: $primary !important;
-    background: $primary-pale;
+    font-weight: 700;
+    color: $primary;
+    border-bottom-color: $primary;
   }
 }
 
 .navCta {
-  @include btn-primary;
-  padding: 10px 18px;
-  font-size: $font-sm;
-  margin-left: 8px;
-  box-shadow: 0 4px 12px rgba($primary, 0.3);
-
-  svg { flex-shrink: 0; }
+  @include btn-green;
+  min-height: 44px;
+  padding: 0 20px;
+  font-size: 0.9375rem;
 }
 
-// ===== Hamburger =====
+// ===== 모바일 메뉴 버튼 =====
 .hamburger {
+  @include focus-ring;
   display: none;
   flex-direction: column;
+  align-items: center;
   justify-content: center;
-  gap: 5px;
-  width: 40px;
-  height: 40px;
-  padding: 8px;
-  cursor: pointer;
-  background: none;
-  border: none;
-  z-index: 1001;
-  position: relative;
+  gap: 6px;
+  width: 44px;
+  height: 44px;
+  margin-right: -10px;
 
   span {
-    display: block;
-    width: 22px;
+    width: 24px;
     height: 2px;
-    background: $white;
-    border-radius: 2px;
-    transition: $transition;
-    transform-origin: center;
-
-    .scrolled & {
-      background: $text-primary;
-    }
+    background: $ink;
   }
 
-  &.open span:nth-child(1) {
-    transform: translateY(7px) rotate(45deg);
-    background: $text-primary !important;
-  }
-  &.open span:nth-child(2) {
-    opacity: 0;
-    transform: scaleX(0);
-  }
-  &.open span:nth-child(3) {
-    transform: translateY(-7px) rotate(-45deg);
-    background: $text-primary !important;
-  }
-
-  @include responsive(lg) {
-    display: flex;
-  }
+  @include responsive(md) { display: flex; }
 }
 
-// ===== Overlay =====
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(0, 0, 0, 0.5);
   z-index: 1098;
-  backdrop-filter: blur(2px);
+  background: rgba(13, 30, 20, 0.5);
 }
 
-// ===== Drawer =====
 .drawer {
   position: fixed;
-  top: 0;
-  right: 0;
-  bottom: 0;
-  width: 300px;
-  background: $white;
+  inset: 0 0 0 auto;
   z-index: 1099;
   display: flex;
   flex-direction: column;
+  width: min(320px, 86vw);
+  background: $ivory;
+  color: $ink;
+  visibility: hidden; // 닫힌 메뉴에 키보드 포커스가 가지 않도록
   transform: translateX(100%);
-  transition: transform 0.35s cubic-bezier(0.4, 0, 0.2, 1);
-  box-shadow: -8px 0 40px rgba(0, 0, 0, 0.15);
+  transition: transform 0.25s ease, visibility 0.25s;
 
   &.drawerOpen {
-    transform: translateX(0);
+    visibility: visible;
+    transform: none;
   }
+
+  @media (prefers-reduced-motion: reduce) { transition: none; }
 }
 
 .drawerHeader {
   @include flex-between;
-  padding: 20px 24px;
-  border-bottom: 1px solid $gray-100;
+  height: $header-h-sm;
+  padding: 0 10px 0 24px;
+  border-bottom: 1px solid $line;
 }
 
-.drawerTitle {
-  font-size: $font-lg;
-  font-weight: 800;
-  color: $text-primary;
-}
+.drawerTitle { font-weight: 700; }
 
 .closeBtn {
-  width: 36px;
-  height: 36px;
+  @include focus-ring;
   @include flex-center;
-  background: $gray-100;
-  border: none;
-  border-radius: $radius-md;
-  cursor: pointer;
-  color: $gray-700;
-  transition: $transition;
-
-  &:hover {
-    background: $gray-200;
-  }
+  width: 44px;
+  height: 44px;
+  color: $ink;
 }
 
 .drawerNav {
   flex: 1;
-  display: flex;
-  flex-direction: column;
-  padding: 16px 0;
+  padding: 8px 24px;
   overflow-y: auto;
 }
 
 .drawerLink {
+  @include focus-ring;
   @include flex-between;
-  padding: 16px 24px;
+  min-height: 60px;
   font-size: $font-lg;
-  font-weight: 700;
-  color: $text-primary;
-  text-decoration: none;
-  transition: $transition;
-  border-left: 3px solid transparent;
+  font-weight: 500;
+  border-bottom: 1px solid $line;
 
-  &:hover {
-    background: $primary-pale;
-    color: $primary;
-    border-left-color: $primary;
-  }
-
-  svg {
-    color: $gray-400;
-    flex-shrink: 0;
-    transition: $transition;
-  }
-
-  &:hover svg {
-    color: $primary;
-    transform: translateX(3px);
-  }
+  svg { color: $ink-soft; }
 
   &.drawerLinkActive {
-    background: $primary-pale;
+    font-weight: 700;
     color: $primary;
-    border-left-color: $primary;
-
-    svg { color: $primary; }
   }
 }
 
 .drawerCta {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  margin: 0 20px 32px;
-  padding: 16px;
-  background: $primary;
-  color: $white;
-  border-radius: $radius-lg;
-  font-size: $font-base;
-  font-weight: 800;
-  text-decoration: none;
-  transition: $transition;
-  box-shadow: 0 4px 16px rgba($primary, 0.35);
-
-  &:hover {
-    background: $primary-dark;
-  }
+  @include btn-green;
+  margin: 0 24px calc(28px + env(safe-area-inset-bottom));
+  padding: 0 16px;
 }

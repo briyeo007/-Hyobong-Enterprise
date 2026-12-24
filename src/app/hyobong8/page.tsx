@@ -6,10 +6,9 @@ import PropertySection from '@/components/sections/PropertySection/PropertySecti
 import { getSiteVacancies } from '@/lib/vacancies'
 import type { Property } from '@/lib/vacancy-types'
 import { SITE_URL, PHONE_INTL, absUrl, breadcrumbJsonLd, jsonLdString } from '@/lib/seo'
+import BuildingHero from '@/components/BuildingHero/BuildingHero'
+import ContactBanner from '@/components/ContactBanner/ContactBanner'
 import LocationSection from '@/components/sections/LocationSection/LocationSection'
-import AnimateIn from '@/components/AnimateIn'
-import PhoneLink from '@/components/PhoneLink/PhoneLink'
-import styles from './page.module.scss'
 
 // 관리자 페이지에서 저장하면 즉시 갱신되고, 그 외에는 1시간마다 다시 확인합니다.
 export const revalidate = 3600
@@ -76,19 +75,10 @@ function jsonLd(VACANCY_SUMMARY: string) {
   ]
 }
 
-const PHONE = '02-3473-6651'
-
-const PhoneIcon = () => (
-  <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/>
-  </svg>
-)
-
-const CheckIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-    <polyline points="20 6 9 17 4 12"/>
-  </svg>
-)
+const BUILDING_IMAGES = [
+  '/images/building/KakaoTalk_20260417_164505696_01.jpg',
+  '/images/building/KakaoTalk_20260417_164505696.jpg',
+]
 
 const SUMMARY_ITEMS = [
   '남부터미널역 도보 5분 (역세권)',
@@ -99,83 +89,46 @@ const SUMMARY_ITEMS = [
 
 export default async function Hyobong8Page() {
   const { all, current, upcoming } = (await getSiteVacancies()).hyobong8
+  const vacancyText = `현재 공실 ${current.length}개${upcoming.length > 0 ? ` · 공실 예정 ${upcoming.length}개` : ''}`
   const JSON_LD = jsonLd(vacancySummary(all, current, upcoming))
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdString(JSON_LD) }} />
       <Header />
       <main>
-        {/* ── Building Header ── */}
-        <section className={styles.pageHeader}>
-          <div className={styles.headerInner}>
-            <Link href="/" className={styles.backLink}>
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                <polyline points="15 18 9 12 15 6"/>
-              </svg>
-              건물 선택으로 돌아가기
-            </Link>
+        {/* 공실 수는 관리자 페이지(/admin)의 공실 데이터로 자동 반영됩니다 */}
+        <BuildingHero
+          kicker="남부터미널역 사무실 임대"
+          name="효봉8빌딩"
+          address="서울 서초구 서초동 남부순환로333길 13 · 남부터미널역 도보 5분"
+          vacancyText={vacancyText}
+          note="가격·조건 협의 가능 · 빠른 안내"
+          images={BUILDING_IMAGES}
+          imageAlt="서초동 효봉8빌딩 건물 외관"
+          phoneLocation="hyobong8_header"
+          features={SUMMARY_ITEMS}
+        />
 
-            {/* 공실 수는 관리자 페이지(/admin)의 공실 데이터로 자동 반영됩니다 */}
-            <div className={styles.headerBadge}>
-              <span className={styles.headerDot} />
-              현재 공실 {current.length}개
-              {upcoming.length > 0 && ` · 공실 예정 ${upcoming.length}개`}
-            </div>
-
-            <h1 className={styles.headerTitle}>
-              <span className={styles.headerTitleKicker}>남부터미널역 사무실 임대</span>{' '}
-              효봉8빌딩
-            </h1>
-            <p className={styles.headerLocation}>서울 서초구 서초동 남부순환로333길 13 · 남부터미널역 도보 5분</p>
-
-            <div className={styles.headerPhoneRow}>
-              <PhoneLink className={styles.headerPhone} location="hyobong8_header" phone={PHONE}>
-                <PhoneIcon />
-                {PHONE} 전화 문의
-              </PhoneLink>
-              <span className={styles.headerInfo}>가격·조건 협의 가능 · 빠른 안내</span>
-            </div>
-          </div>
-        </section>
-
-        {/* ── Summary Bar ── */}
-        <AnimateIn className="reveal" activeClassName="inView">
-          <div className={styles.summaryBar}>
-            <div className={styles.summaryInner}>
-              {SUMMARY_ITEMS.map((item) => (
-                <div key={item} className={styles.summaryItem}>
-                  <CheckIcon />
-                  {item}
-                </div>
-              ))}
-            </div>
-          </div>
-        </AnimateIn>
-
-        {/* ── Vacancies ── */}
-        <PropertySection properties={all} />
+        <PropertySection
+          label="매물정보"
+          title="효봉8빌딩 사무실 공실 현황"
+          description="서초동 사무실 임대를 찾고 계신다면 3호선 남부터미널역 4-1번 출구에서 도보 약 5분 거리인 효봉8빌딩의 공실을 확인해 보세요. 입주자 전용 주차와 엘리베이터를 갖추고 있으며, 자세한 조건은 전화 문의를 통해 안내해 드립니다."
+          altPrefix="서초동 효봉8빌딩"
+          properties={all}
+          cardLocation="property_section_card"
+          noticeLocation="property_section_notice"
+        />
 
         {/* ── Location ── */}
         <LocationSection title="남부터미널역 도보 5분 입지" mapTitle="효봉8빌딩 위치 지도" showCta={false} />
 
-        {/* ── Bottom CTA ── */}
-        <div style={{ padding: '0 24px 80px' }}>
-          <div style={{ maxWidth: 1200, margin: '0 auto' }}>
-            <AnimateIn className="revealScale" activeClassName="inView">
-              <div className={styles.bottomCta}>
-                <p className={styles.bottomCtaTitle}>공실 확인 후 바로 문의하세요</p>
-                <p className={styles.bottomCtaSub}>전화 한 통으로 모든 조건을 바로 안내해 드립니다</p>
-                <PhoneLink className={styles.bottomPhoneBtn} location="hyobong8_bottom_cta" phone={PHONE}>
-                  <PhoneIcon />
-                  {PHONE} 전화 문의
-                </PhoneLink>
-              </div>
-            </AnimateIn>
-            <p className={styles.relatedLink}>
-              같은 서초동의 <Link href="/hyobong-enterprise">양재역 효봉기업 빌딩 사무실 공실</Link>도 확인해 보세요.
-            </p>
-          </div>
-        </div>
+        <ContactBanner
+          title="공실 확인 후 바로 문의하세요"
+          desc="전화 한 통으로 모든 조건을 바로 안내해 드립니다"
+          location="hyobong8_bottom_cta"
+        >
+          같은 서초동의 <Link href="/hyobong-enterprise">양재역 효봉기업 빌딩 사무실 공실</Link>도 확인해 보세요.
+        </ContactBanner>
       </main>
       <Footer />
     </>

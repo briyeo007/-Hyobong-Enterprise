@@ -3,494 +3,241 @@
 
 // ===== Hero =====
 .hero {
-  position: relative;
-  min-height: 100vh;
-  @include flex-center;
-  flex-direction: column;
-  overflow: hidden;
-  padding: 120px 0 80px;
+  padding-top: $header-h;
+  background: $ivory;
+  color: $ink;
+
+  @include responsive(md) { padding-top: $header-h-sm; }
 }
 
-.heroBg {
-  position: absolute;
-  inset: 0;
-  background: #0D3D22;
-}
-
-.heroBgImg {
-  object-fit: cover;
-  object-position: center;
-}
-
-.heroOverlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(13, 61, 34, 0.55) 0%,
-    rgba(13, 61, 34, 0.35) 50%,
-    rgba(13, 61, 34, 0.70) 100%
-  );
-}
-
-.heroContent {
-  position: relative;
-  z-index: 1;
-  @include container;
-  display: flex;
-  flex-direction: column;
+.heroInner {
+  @include site-wrap;
+  display: grid;
+  grid-template-columns: 1fr 1.12fr;
+  gap: 64px;
   align-items: center;
-  text-align: center;
-  max-width: 860px;
-  margin: 0 auto;
-  padding: 0 24px;
-}
+  padding-top: 56px;
+  padding-bottom: 64px;
 
-.heroBadge {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 20px;
-  background: rgba(255, 255, 255, 0.22);
-  backdrop-filter: blur(12px);
-  border: 1.5px solid rgba(255, 255, 255, 0.45);
-  color: $white;
-  border-radius: $radius-full;
-  font-size: $font-sm;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  margin-bottom: 28px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
-  animation: fadeDown 0.5s cubic-bezier(0.4, 0, 0.2, 1) 0.1s both;
-
-  &::before {
-    content: '';
-    display: inline-block;
-    width: 8px;
-    height: 8px;
-    background: #4ADE80;
-    border-radius: 50%;
-    animation: dotPulse 2s ease-in-out infinite;
+  @include responsive(lg) { gap: 36px; padding-top: 40px; padding-bottom: 48px; }
+  @include responsive(md) {
+    grid-template-columns: 1fr;
+    gap: 36px;
+    padding-bottom: 36px;
   }
 }
 
-@keyframes dotPulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.6; transform: scale(1.3); }
+.heroText { min-width: 0; }
+
+.heroKicker {
+  margin-bottom: 18px;
+  font-weight: 500;
+  color: $primary;
+
+  @include responsive(sm) { font-size: 0.9375rem; margin-bottom: 12px; }
 }
 
 .heroTitle {
-  font-size: $font-6xl;
-  font-weight: 900;
-  color: $white;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  margin-bottom: 16px;
-  animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.2s both;
-  white-space: nowrap;
+  @include heading-1;
 
-  @include responsive(lg) { font-size: $font-5xl; }
-  @include responsive(md) { font-size: $font-4xl; }
-  @include responsive(sm) { font-size: 4.5vw; }
-}
-
-.heroBr {
-  display: none;
-
-  @include responsive(md) { display: inline; }
+  span { display: inline-block; } // 의미 단위로 줄바꿈
 }
 
 .heroSub {
-  font-size: $font-2xl;
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 600;
-  margin-bottom: 40px;
-  animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.35s both;
+  margin: 20px 0 36px;
+  font-size: $font-xl;
+  color: $ink-soft;
 
-  @include responsive(sm) { font-size: $font-xl; }
+  @include responsive(sm) { margin: 14px 0 26px; font-size: 1.0625rem; }
 }
 
 .heroPhone {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 20px 52px;
-  background: $white;
-  color: $primary-dark;
-  border-radius: $radius-full;
-  font-size: $font-xl;
-  font-weight: 900;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: $transition;
-  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
-  animation: fadeUp 0.7s cubic-bezier(0.4, 0, 0.2, 1) 0.5s both;
-  letter-spacing: -0.01em;
-
-  &:hover {
-    background: #E8F5EE;
-    transform: translateY(-3px);
-    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.35);
-  }
-
-  @include responsive(sm) {
-    width: 100%;
-    justify-content: center;
-    padding: 18px 24px;
-    font-size: $font-base;
-
-    svg { flex-shrink: 0; }
-  }
+  @include btn-green;
+  @include responsive(sm) { width: 100%; }
 }
 
-// ===== Buildings Section =====
-.buildingsSection {
-  padding: 80px 0 80px;
-  background: $gray-50;
-}
-
-.buildingsContainer {
-  @include container;
-}
-
-.sectionHead {
-  text-align: center;
-  margin-bottom: 48px;
-}
-
-.sectionLabel {
-  @include section-label;
-}
-
-.sectionTitle {
-  font-size: $font-4xl;
-  font-weight: 900;
-  color: $text-primary;
-  letter-spacing: -0.02em;
-  margin-bottom: 12px;
-
-  @include responsive(md) { font-size: $font-3xl; }
-}
-
-.sectionDesc {
-  font-size: $font-lg;
-  color: $text-secondary;
-
-  @include responsive(sm) { font-size: $font-base; }
-}
-
-.updateDate {
-  margin-top: 8px;
-  font-size: $font-sm;
-  font-weight: 700;
-  color: $primary;
-}
-
-// ===== Building Cards =====
-.buildingGrid {
+// 건물 3곳 실제 사진: 큰 사진 1장 + 작은 사진 2장
+.heroPhotos {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 28px;
-  margin-bottom: 32px;
+  grid-template-rows: 340px 200px;
+  gap: 10px;
+
+  @include responsive(lg) { grid-template-rows: 270px 160px; }
+  @include responsive(sm) { grid-template-rows: 220px 128px; gap: 8px; }
+}
+
+.heroPhoto {
+  @include focus-ring;
+  position: relative;
+  overflow: hidden;
+  border-radius: $corner;
+  background: $ivory-deep;
+
+  &:first-child { grid-column: 1 / -1; }
+
+  img {
+    object-fit: cover;
+    object-position: 50% 12%;
+  }
+}
+
+.heroCaption {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 7px 14px;
+  background: $primary-dark;
+  color: $on-dark;
+  font-size: $font-sm;
+  font-weight: 500;
+}
+
+.infoBar {
+  @include site-wrap;
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+
+  > div {
+    padding: 22px 24px 26px 0;
+    border-top: 1px solid $line;
+  }
+
+  dt { font-size: $font-sm; color: $ink-soft; }
+  dd { margin-top: 2px; font-weight: 600; }
+
+  @include responsive(sm) {
+    grid-template-columns: 1fr;
+
+    > div {
+      display: grid;
+      grid-template-columns: 48px 1fr;
+      padding: 13px 0;
+      align-items: baseline;
+    }
+    dd { margin: 0; font-size: 0.9375rem; }
+  }
+}
+
+// ===== Buildings =====
+.buildings {
+  @include site-section;
+  background: $paper;
+  color: $ink;
+  border-top: 1px solid $line;
+}
+
+.container { @include site-wrap; }
+
+.sectionHead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+  margin-bottom: 40px;
 
   @include responsive(md) {
-    grid-template-columns: 1fr;
-    gap: 24px;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 28px;
   }
 }
 
-.buildingCard {
+.sectionLabel { @include label-text; }
+.sectionTitle { @include heading-2; }
+
+.sectionDesc {
+  font-size: 0.9375rem;
+  line-height: 1.8;
+  color: $ink-soft;
+  text-align: right;
+
+  @include responsive(md) { text-align: left; }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+
+  @include responsive(lg) { grid-template-columns: 1fr; gap: 20px; }
+}
+
+.card {
+  @include focus-ring;
   display: flex;
   flex-direction: column;
+  overflow: hidden;
   background: $white;
-  border-radius: $radius-xl;
-  box-shadow: 0 16px 56px rgba(0,0,0,.13), 0 4px 16px rgba(0,0,0,.07);
-  overflow: hidden;
-  text-decoration: none;
-  transition: $transition;
-  border: 2px solid transparent;
+  border: 1px solid $line;
+  border-radius: $corner;
+  transition: border-color $ease;
 
-  &:hover {
-    box-shadow: 0 28px 72px rgba(0,0,0,.18);
-    transform: translateY(-8px);
-    border-color: $primary-light;
-  }
-}
+  &:hover { border-color: $primary; }
 
-// ===== Card Image =====
-.cardImageWrap {
-  position: relative;
-  height: 260px;
-  overflow: hidden;
-
-  @include responsive(sm) { height: 200px; }
+  // 태블릿: 사진 왼쪽 + 정보 오른쪽
+  @include responsive(lg) { flex-direction: row; }
+  @include responsive(sm) { flex-direction: column; }
 }
 
 .cardImage {
-  object-fit: cover;
-  object-position: center;
-  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: $ivory-deep;
 
-  .buildingCard:hover & {
-    transform: scale(1.06);
+  img {
+    object-fit: cover;
+    object-position: 50% 9%; // 원본 상단 검은 띠와 하단 차량을 제외
   }
+
+  @include responsive(lg) { flex: 0 0 44%; aspect-ratio: auto; min-height: 270px; }
+  @include responsive(sm) { flex: none; min-height: 0; aspect-ratio: 3 / 2; }
 }
 
-.cardImageOverlay {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(0,0,0,0.05) 0%,
-    rgba(0,0,0,0.45) 100%
-  );
-}
-
-.cardImageBadge {
-  position: absolute;
-  top: 16px;
-  left: 16px;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 14px;
-  background: rgba(0,0,0,0.45);
-  backdrop-filter: blur(8px);
-  border: 1px solid rgba(255,255,255,0.3);
-  border-radius: $radius-full;
-  color: $white;
-  font-size: $font-xs;
-  font-weight: 800;
-}
-
-.cardDot {
-  width: 7px;
-  height: 7px;
-  background: #4ADE80;
-  border-radius: 50%;
-  animation: dotPulse 2s ease-in-out infinite;
-  flex-shrink: 0;
-}
-
-// ===== Card Badge (이미지 없는 카드용 인라인 뱃지) =====
-.cardImageBadgeInline {
-  display: inline-flex;
-  align-items: center;
-  align-self: flex-start;
-  gap: 6px;
-  padding: 5px 12px;
-  background: $primary-pale;
-  border: 1px solid rgba($primary, 0.2);
-  border-radius: $radius-full;
-  color: $primary;
-  font-size: $font-xs;
-  font-weight: 800;
-  margin-bottom: 4px;
-}
-
-// ===== Card Body =====
 .cardBody {
-  padding: 24px 28px 20px;
-  flex: 1;
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: 12px;
-}
+  padding: 26px 26px 22px;
 
-.cardLocation {
-  font-size: $font-sm;
-  color: $text-muted;
-  font-weight: 600;
-  letter-spacing: 0.02em;
+  @include responsive(sm) { padding: 20px; }
 }
 
 .cardName {
   font-size: $font-2xl;
-  font-weight: 900;
-  color: $text-primary;
+  font-weight: 700;
   letter-spacing: -0.02em;
-
-  @include responsive(sm) { font-size: $font-xl; }
 }
+
+.cardLocation { margin-top: 2px; color: $ink-soft; }
 
 .cardVacancy {
   display: flex;
-  align-items: center;
-  gap: 10px;
   flex-wrap: wrap;
-}
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 20px 0 14px;
+  padding: 14px 0;
+  border-top: 1px solid $line;
+  border-bottom: 1px solid $line;
 
-.vacancyCount {
-  font-size: $font-xl;
-  font-weight: 900;
-  color: $primary;
-  letter-spacing: -0.02em;
-}
-
-.vacancyStatus {
-  font-size: $font-xs;
-  font-weight: 700;
-  color: $status-available;
-  background: $status-available-bg;
-  padding: 4px 12px;
-  border-radius: $radius-full;
+  strong { font-size: $font-lg; font-weight: 700; color: $primary; }
+  span { font-size: $font-sm; color: $ink-soft; }
 }
 
 .cardTags {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.cardTag {
-  padding: 4px 12px;
-  background: $primary-pale;
-  color: $primary;
-  border-radius: $radius-full;
-  font-size: $font-xs;
-  font-weight: 700;
+  margin-bottom: 20px;
+  font-size: 0.9375rem;
+  color: $ink-soft;
 }
 
 .cardCta {
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 8px;
-  padding: 18px;
-  background: $primary;
-  color: $white;
-  font-size: $font-base;
-  font-weight: 800;
-  letter-spacing: -0.01em;
-  transition: $transition;
-
-  svg {
-    flex-shrink: 0;
-    transition: transform 0.2s;
-  }
-
-  .buildingCard:hover & {
-    background: $primary-dark;
-    svg { transform: translateX(4px); }
-  }
-}
-
-// ===== Info Bar =====
-.infoBar {
-  display: flex;
-  justify-content: center;
-  gap: 0;
-  margin-bottom: 48px;
-  background: $white;
-  border-radius: $radius-xl;
-  box-shadow: $shadow-md;
-  overflow: hidden;
-  border: 1px solid $gray-200;
-
-  @include responsive(sm) {
-    flex-direction: column;
-  }
-}
-
-.infoItem {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 10px;
-  padding: 20px 16px;
-  border-right: 1px solid $gray-200;
-  transition: $transition;
-
-  &:last-child { border-right: none; }
-
-  &:hover { background: $primary-pale; }
-
-  @include responsive(sm) {
-    border-right: none;
-    border-bottom: 1px solid $gray-200;
-    justify-content: flex-start;
-    padding: 16px 24px;
-
-    &:last-child { border-bottom: none; }
-  }
-}
-
-.infoIcon {
-  font-size: 1.5rem;
-  line-height: 1;
-}
-
-.infoLabel {
-  font-size: $font-base;
-  font-weight: 700;
-  color: $text-primary;
-
-  @include responsive(sm) { font-size: $font-sm; }
-}
-
-// ===== Bottom CTA =====
-.bottomCta {
-  text-align: center;
-  padding: 48px 24px;
-  background: $primary-dark;
-  border-radius: $radius-xl;
-}
-
-.bottomCtaTitle {
-  font-size: $font-2xl;
-  font-weight: 900;
-  color: $white;
-  margin-bottom: 8px;
-
-  @include responsive(sm) { font-size: $font-xl; }
-}
-
-.bottomCtaSub {
-  font-size: $font-base;
-  color: rgba(255,255,255,0.75);
-  margin-bottom: 28px;
-  word-break: keep-all;
-
-  @include responsive(sm) { font-size: $font-sm; }
-}
-
-.bottomPhoneBtn {
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  padding: 18px 48px;
-  background: $white;
-  color: $primary-dark;
-  border-radius: $radius-full;
-  font-size: $font-xl;
-  font-weight: 900;
-  text-decoration: none;
-  transition: $transition;
-  box-shadow: 0 8px 24px rgba(0,0,0,.25);
-
-  &:hover {
-    background: #E8F5EE;
-    transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(0,0,0,.3);
-  }
-
-  @include responsive(sm) {
-    width: 100%;
-    justify-content: center;
-    padding: 14px 20px;
-    font-size: $font-base;
-    white-space: nowrap;
-  }
-}
-
-// ===== Animations =====
-@keyframes fadeDown {
-  from { opacity: 0; transform: translateY(-16px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(24px); }
-  to   { opacity: 1; transform: translateY(0); }
+  justify-content: space-between;
+  margin-top: auto;
+  font-weight: 600;
+  color: $primary;
 }
